@@ -35,11 +35,11 @@ const userSchema = new mongoose.Schema(
 
     agreeTerms: {
       type: Boolean,
-      required: true,
-      validate: {
-        validator: value => value === true,
-        message: 'You must accept terms and conditions'
-      }
+      // required: true,
+      // validate: {
+      //   validator: value => value === true,
+      //   message: 'You must accept terms and conditions'
+      // }
     }
   },
   {

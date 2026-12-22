@@ -7,10 +7,10 @@ const register = async (req, res) => {
 
   try {
 
-    const { fullName, email, password, mobile, agreeTerms } = req.body || {};
+    const { fullName, email, password, mobileNumber, agreeTerms } = req.body || {};
     // 1. Required fields validation
     console.log("1--------");
-    console.log({ fullName, email, password, mobile, agreeTerms }, req.body);
+    console.log({ fullName, email, password, mobileNumber, agreeTerms }, req.body);
     if (!fullName || !email || !password) {
       return res.status(400).json({
         message: "Full name, email and password are required",
@@ -20,7 +20,7 @@ const register = async (req, res) => {
     // 2. Clean input
     const cleanName = fullName.trim();
     const cleanEmail = email.trim().toLowerCase();
-    const cleanMobile = mobile ? mobile.trim() : null;
+    const cleanMobile = mobileNumber ? mobileNumber.trim() : null;
     const agreeTermsValue = agreeTerms === true || agreeTerms === 'true';
     console.log("1--------")
     // 3. Password validation
@@ -47,11 +47,11 @@ const register = async (req, res) => {
     // 6. Create user
 
     const user = await EmailUser.create({
-      name: cleanName,
+      fullName: cleanName,
       email: cleanEmail,
       password: hashedPassword,
-      mobile: cleanMobile,
-      agreeTerms: agreeTermsValue
+      mobileNumber: cleanMobile,
+      agreeTerms: true
 
     });
 

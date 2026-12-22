@@ -6,7 +6,11 @@ const authRoutes = require('./routes/auth.route');
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: true,
+    credentials: true,
+    methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
+}));
 app.use(express.json());
 
 app.get('/', (req, res) => {
