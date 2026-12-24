@@ -6,9 +6,8 @@ const EmailUser = require('../models/register.model');
 const serviceSid = process.env.TWILIO_VERIFY_SERVICE_SID;
 const bcrypt = require("bcryptjs");
 // SEND OTP
+
 const sendOtp = async (req, res) => {
-
-
   try {
     let { mobileNumber } = req.body;
 
@@ -19,19 +18,23 @@ const sendOtp = async (req, res) => {
       });
     }
 
-    // Normalize Indian mobile number
-    mobileNumber = mobileNumber.replace(/\s+/g, '');
+    // Convert to string and normalize
+    mobileNumber = String(mobileNumber).replace(/\s+/g, '');
 
+    // Add country code
     if (/^[6-9]\d{9}$/.test(mobileNumber)) {
       mobileNumber = `+91${mobileNumber}`;
     }
 
+    // Validate Indian number
     if (!/^\+91[6-9]\d{9}$/.test(mobileNumber)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid Indian mobile number'
       });
     }
+
+    console.log('Sending OTP to:', mobileNumber);
 
     const verification = await client.verify.v2
       .services(serviceSid)
@@ -41,6 +44,8 @@ const sendOtp = async (req, res) => {
         channel: 'sms'
       });
 
+    console.log('Twilio Response:', verification.status);
+
     return res.status(200).json({
       success: true,
       message: 'OTP sent successfully',
@@ -48,14 +53,16 @@ const sendOtp = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Send OTP Error:', error.message);
+    console.error('SEND OTP ERROR:', error);
 
     return res.status(500).json({
       success: false,
-      message: error.message
+      message: error.message || 'Failed to send OTP'
     });
   }
 };
+
+;
 
 
 // VERIFY OTP
