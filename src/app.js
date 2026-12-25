@@ -6,17 +6,7 @@ const authRoutes = require('./routes/auth.route');
 
 const app = express();
 
-const corsOptions = {
-    origin: true,
-    credentials: true,
-    methods: ['GET', 'HEAD', 'PUT', 'PATCH', 'POST', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    optionsSuccessStatus: 204,
-};
-
-// Reply to Android WebView/browser preflight requests before route handling.
-app.options(/.*/, cors(corsOptions));
-app.use(cors(corsOptions));
+app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
